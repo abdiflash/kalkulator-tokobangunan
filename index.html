@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Mandor Pro v2 — Estimator RAB & Kebutuhan Material Bangunan</title>
+  <!-- GANTI data-client-key DENGAN CLIENT KEY PRODUCTION DARI DASHBOARD MIDTRANS (Settings -> Access Keys -> General Credentials) -->
+  <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-MK-5yLAVCdP0Yd_o"></script>
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --secondary: #1e293b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .brand p { font-size: 12px; color: #cbd5e1; }
+
+    .user-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .credit-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    /* Container */
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; }
+
+    /* Project Meta Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--secondary); display: flex; align-items: center; justify-content: space-between; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .field input:focus { outline: none; border-color: var(--primary); }
+
+    /* Tabs 9 Kategori — Grid Utuh Tanpa Scroll */
+    .tabs-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .tabs-wrap {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .tabs-wrap {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .tab-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+      background: #fffbeb;
+    }
+    .tab-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+    }
+    .tab-badge {
+      background: #16a34a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace Grid */
+    .workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-name { font-size: 13px; font-weight: 600; }
+    .item-sub { font-size: 11px; color: var(--muted); }
+    .item-row input {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    /* Summary Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 12px; }
+    .text-right { text-align: right; }
+
+    .total-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .total-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .grand-total { font-size: 17px; font-weight: 800; color: var(--primary-dark); border-top: 1px solid #fcd34d; padding-top: 8px; margin-top: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 6px; }
+    .modal p.desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .pkg-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .pkg-card:hover { border-color: var(--primary); background: #fffbeb; }
+
+    /* Print Styles */
+    @media print {
+      header, .no-print, .tabs-wrap, #input-panel { display: none !important; }
+      .workspace { grid-template-columns: 1fr; }
+      body { background: #fff; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">MANDOR PRO v2</span>
+      <div>
+        <h1>Kalkulator RAB & Material Bangunan</h1>
+        <p>Hitung Volume, HOK Tukang & Cetak Penawaran Proyek (Gratis Hitung Sepuasnya)</p>
+      </div>
+    </div>
+    <div class="user-bar" id="user-bar">
+      <div class="credit-pill" id="credit-display">🪙 Kredit: <span id="credit-count">0</span></div>
+      <button class="btn btn-primary" id="btn-auth" onclick="openModal('auth-modal')">Masuk / Klaim 5 Kredit</button>
+      <button class="btn btn-success" id="btn-topup" style="display:none;" onclick="openModal('topup-modal')">+ Top Up Kredit</button>
+      <button class="btn btn-outline" id="btn-logout" style="display:none;" onclick="logoutUser()">Keluar</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Identitas Proyek & Markup -->
+  <div class="card">
+    <div class="card-title">
+      <span>📋 Informasi Proyek & Pengaturan Profit Kontraktor</span>
+      <button class="btn btn-danger no-print" onclick="resetAll()">Reset Hitungan</button>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label>Nama Proyek / Pekerjaan</label>
+        <input type="text" id="proj-name" placeholder="Contoh: Renovasi Dapur & Kamar Mandi" value="Pembangunan & Renovasi Rumah" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Nama Klien / Pemilik Rumah</label>
+        <input type="text" id="client-name" placeholder="Contoh: Bapak Budi Santoso" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Lokasi Proyek</label>
+        <input type="text" id="proj-loc" placeholder="Contoh: Perumahan Griya Asri Blok B2" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Upah Tukang / Hari (HOK)</label>
+        <input type="number" id="hok-tukang" value="180000" min="0" step="5000" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Upah Kenek / Laden / Hari (HOK)</label>
+        <input type="number" id="hok-kenek" value="130000" min="0" step="5000" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Profit / Fee Jasa Kontraktor (%)</label>
+        <input type="number" id="markup-pct" value="10" min="0" max="100" oninput="renderRAB()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 Tab Kategori -->
+  <div class="tabs-wrap no-print" id="category-tabs"></div>
+
+  <!-- Workspace: Input Item vs Hasil Rekap RAB -->
+  <div class="workspace">
+    <!-- Kolom Kiri: Daftar 53 Item per Kategori -->
+    <div class="card" id="input-panel">
+      <div class="card-title">
+        <span id="active-cat-title">1. Fondasi, Tanah & Struktur Beton</span>
+        <span style="font-size:12px; color:var(--muted);">Isi Volume & Harga Satuan</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1.6fr 0.8fr 1fr auto; gap:8px; font-size:11px; font-weight:700; color:var(--muted); padding-bottom:6px; border-bottom:1px solid var(--border);">
+        <div>Item Material / Pekerjaan</div>
+        <div class="text-right">Volume</div>
+        <div class="text-right">Harga Satuan (Rp)</div>
+        <div>Sat</div>
+      </div>
+      <div id="items-list"></div>
+    </div>
+
+    <!-- Kolom Kanan: Rekap RAB & Export -->
+    <div class="card" id="rab-panel">
+      <div class="card-title">
+        <span>📄 Rekapitulasi RAB Penawaran</span>
+        <span id="item-counter" style="font-size:12px; color:var(--muted);">0 item aktif</span>
+      </div>
+      <div id="rab-header-print" style="margin-bottom:12px; font-size:13px; border-bottom:1px solid var(--border); padding-bottom:8px;"></div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Uraian Pekerjaan / Material</th>
+              <th class="text-right">Vol</th>
+              <th class="text-right">Harga</th>
+              <th class="text-right">Jumlah</th>
+            </tr>
+          </thead>
+          <tbody id="rab-tbody">
+            <tr><td colspan="4" style="text-align:center; color:var(--muted); padding:20px;">Belum ada volume yang diisi. Silakan masukkan volume pada tab kategori di samping.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="total-box">
+        <div class="total-row"><span>Subtotal Material & Pekerjaan:</span><strong id="sub-material">Rp 0</strong></div>
+        <div class="total-row"><span>Total Biaya Tenaga Kerja (HOK):</span><strong id="sub-hok">Rp 0</strong></div>
+        <div class="total-row"><span>Fee / Profit Jasa (<span id="lbl-markup">10</span>%):</span><strong id="sub-profit">Rp 0</strong></div>
+        <div class="total-row grand-total"><span>ESTIMASI TOTAL RAB:</span><span id="grand-total">Rp 0</span></div>
+      </div>
+
+      <div class="no-print" style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="exportRAB('print')">🖨️ Cetak / Simpan PDF (1 Kredit)</button>
+        <button class="btn btn-success" style="flex:1; justify-content:center;" onclick="exportRAB('wa')">📲 Salin Teks RAB ke WA (1 Kredit)</button>
+      </div>
+      <p class="no-print" style="font-size:11px; color:var(--muted); margin-top:8px; text-align:center;">
+        Menghitung & simulasi harga 100% GRATIS. Kredit hanya terpotong saat mencetak PDF atau menyalin dokumen penawaran resmi.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Login / Daftar -->
+<div class="modal-backdrop" id="auth-modal">
+  <div class="modal">
+    <h3>Masuk / Klaim 5 Kredit Gratis</h3>
+    <p class="desc">Masukkan Nomor WhatsApp atau Email beserta PIN 4-Digit. Akun baru otomatis mendapatkan <strong>5 Kredit Gratis</strong>.</p>
+    <div class="field" style="margin-bottom:12px;">
+      <label>No. WhatsApp atau Email</label>
+      <input type="text" id="auth-identifier" placeholder="08123456789 atau nama@email.com" />
+    </div>
+    <div class="field" style="margin-bottom:16px;">
+      <label>Buat / Masukkan PIN 4-Digit Angka</label>
+      <input type="password" id="auth-pin" maxlength="4" inputmode="numeric" placeholder="****" />
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('auth-modal')">Batal</button>
+      <button class="btn btn-primary" id="btn-submit-auth" onclick="submitAuth()">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Top Up Kredit Midtrans -->
+<div class="modal-backdrop" id="topup-modal">
+  <div class="modal">
+    <h3>Top Up Kredit Mandor Pro</h3>
+    <p class="desc">Pilih paket kredit. Pembayaran otomatis via QRIS, Virtual Account, atau e-Wallet (Midtrans).</p>
+    <div class="pkg-card" onclick="buyCredits(10000, 10)">
+      <div>
+        <strong>Paket Hemat — 10 Kredit</strong>
+        <div style="font-size:12px; color:var(--muted);">Rp 1.000 / dokumen RAB</div>
+      </div>
+      <span class="btn btn-primary">Rp 10.000</span>
+    </div>
+    <div class="pkg-card" onclick="buyCredits(25000, 30)">
+      <div>
+        <strong>Paket Mandor — 30 Kredit</strong>
+        <div style="font-size:12px; color:var(--success);">Hemat 17% • Paling Laris</div>
+      </div>
+      <span class="btn btn-primary">Rp 25.000</span>
+    </div>
+    <div class="pkg-card" onclick="buyCredits(50000, 75)">
+      <div>
+        <strong>Paket Kontraktor — 75 Kredit</strong>
+        <div style="font-size:12px; color:var(--success);">Hemat 33% • Untuk Banyak Proyek</div>
+      </div>
+      <span class="btn btn-primary">Rp 50.000</span>
+    </div>
+    <div style="text-align:right; margin-top:12px;">
+      <button class="btn btn-outline" onclick="closeModal('topup-modal')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = 'https://edueasy.id/api-kalkulator';
+
+  // 9 Kategori & 53 Item Pekerjaan Sipil
+  const CATEGORIES = [
+    {
+      id: 'fondasi',
+      name: '1. Fondasi & Beton',
+      items: [
+        { id: 'f1', name: 'Galian Tanah Fondasi', unit: 'm³', price: 85000, qty: 0 },
+        { id: 'f2', name: 'Urugan Pasir Bawah Fondasi', unit: 'm³', price: 240000, qty: 0 },
+        { id: 'f3', name: 'Batu Kali / Batu Belah', unit: 'm³', price: 320000, qty: 0 },
+        { id: 'f4', name: 'Semen Portland (50 kg)', unit: 'sak', price: 68000, qty: 0 },
+        { id: 'f5', name: 'Pasir Pasang / Cor', unit: 'm³', price: 260000, qty: 0 },
+        { id: 'f6', name: 'Batu Split / Koral Cor', unit: 'm³', price: 290000, qty: 0 },
+        { id: 'f7', name: 'Besi Beton Ø10 / Ø12 SNI', unit: 'btg', price: 88000, qty: 0 },
+        { id: 'f8', name: 'Besi Cincin / Begel Ø6-Ø8', unit: 'btg', price: 42000, qty: 0 },
+        { id: 'f9', name: 'Kawat Bendrat & Papan Bekisting', unit: 'ls', price: 350000, qty: 0 }
+      ]
+    },
+    {
+      id: 'dinding',
+      name: '2. Dinding & Plester',
+      items: [
+        { id: 'd1', name: 'Bata Ringan / Hebel 10 cm', unit: 'm³', price: 620000, qty: 0 },
+        { id: 'd2', name: 'Bata Merah Press', unit: 'bh', price: 850, qty: 0 },
+        { id: 'd3', name: 'Semen Mortar Perekat Hebel (40kg)', unit: 'sak', price: 95000, qty: 0 },
+        { id: 'd4', name: 'Semen Plester Instan (40kg)', unit: 'sak', price: 72000, qty: 0 },
+        { id: 'd5', name: 'Semen Acian Putih / Abu (40kg)', unit: 'sak', price: 82000, qty: 0 },
+        { id: 'd6', name: 'Roster Beton / Ventilasi Dinding', unit: 'bh', price: 18000, qty: 0 }
+      ]
+    },
+    {
+      id: 'lantai',
+      name: '3. Lantai & Keramik',
+      items: [
+        { id: 'l1', name: 'Granit Tile 60x60 cm (1 dus = 1,44 m²)', unit: 'dus', price: 165000, qty: 0 },
+        { id: 'l2', name: 'Keramik Lantai 40x40 cm (1 dus = 1 m²)', unit: 'dus', price: 68000, qty: 0 },
+        { id: 'l3', name: 'Keramik Kamar Mandi Anti Slip 25x25', unit: 'dus', price: 65000, qty: 0 },
+        { id: 'l4', name: 'Keramik Dinding KM / Dapur 25x40', unit: 'dus', price: 72000, qty: 0 },
+        { id: 'l5', name: 'Semen Nat Keramik / Tile Grout', unit: 'bks', price: 16000, qty: 0 },
+        { id: 'l6', name: 'Plint Lantai Granit 10x60 cm', unit: 'btg', price: 22000, qty: 0 }
+      ]
+    },
+    {
+      id: 'atap',
+      name: '4. Atap & Plafon',
+      items: [
+        { id: 'a1', name: 'Rangka Atap Baja Ringan C75.75', unit: 'm²', price: 145000, qty: 0 },
+        { id: 'a2', name: 'Genteng Metal Pasir / Spandek', unit: 'm²', price: 85000, qty: 0 },
+        { id: 'a3', name: 'Nok / Wuwungan Atap', unit: 'm¹', price: 55000, qty: 0 },
+        { id: 'a4', name: 'Papan Gypsum 9 mm (120x240 cm)', unit: 'lbr', price: 74000, qty: 0 },
+        { id: 'a5', name: 'Plafon PVC Motif Kayu / Putih', unit: 'm²', price: 110000, qty: 0 },
+        { id: 'a6', name: 'Rangka Hollow Galvalum Plafon', unit: 'btg', price: 28000, qty: 0 },
+        { id: 'a7', name: 'List Profil Gypsum / PVC', unit: 'btg', price: 24000, qty: 0 }
+      ]
+    },
+    {
+      id: 'cat',
+      name: '5. Cat & Finishing',
+      items: [
+        { id: 'c1', name: 'Cat Dasar / Alkali Sealer (5 kg)', unit: 'gln', price: 145000, qty: 0 },
+        { id: 'c2', name: 'Cat Tembok Interior (25 kg / Pail)', unit: 'pail', price: 680000, qty: 0 },
+        { id: 'c3', name: 'Cat Tembok Eksterior Weatherproof (20L)', unit: 'pail', price: 1150000, qty: 0 },
+        { id: 'c4', name: 'Cat Pelapis Anti Bocor / Waterproofing', unit: 'gln', price: 235000, qty: 0 },
+        { id: 'c5', name: 'Cat Kayu & Besi Sintetik (1 kg)', unit: 'klg', price: 78000, qty: 0 },
+        { id: 'c6', name: 'Kuas, Roller, Amplas & Plamir', unit: 'set', price: 125000, qty: 0 }
+      ]
+    },
+    {
+      id: 'kusen',
+      name: '6. Kusen, Pintu & Kaca',
+      items: [
+        { id: 'k1', name: 'Kusen & Daun Pintu Utama Kayu / Baja', unit: 'unit', price: 1850000, qty: 0 },
+        { id: 'k2', name: 'Pintu Kamar Mandi PVC / Aluminium', unit: 'unit', price: 650000, qty: 0 },
+        { id: 'k3', name: 'Jendela Aluminium + Kaca Bening 5mm', unit: 'unit', price: 750000, qty: 0 },
+        { id: 'k4', name: 'Handle Pintu, Kunci Silinder & Engsel', unit: 'set', price: 245000, qty: 0 }
+      ]
+    },
+    {
+      id: 'sanitasi',
+      name: '7. Sanitasi & Pipa Air',
+      items: [
+        { id: 's1', name: 'Kloset Duduk Monoblok + Jet Shower', unit: 'set', price: 1450000, qty: 0 },
+        { id: 's2', name: 'Kloset Jongkok Keramik', unit: 'unit', price: 210000, qty: 0 },
+        { id: 's3', name: 'Wastafel Gantung + Kran & Sifon', unit: 'set', price: 580000, qty: 0 },
+        { id: 's4', name: 'Toren / Tangki Air 650 - 1000 Liter', unit: 'unit', price: 1250000, qty: 0 },
+        { id: 's5', name: 'Pipa PVC AW 1/2" & 3/4" (Air Bersih)', unit: 'btg', price: 38000, qty: 0 },
+        { id: 's6', name: 'Pipa PVC D 3" & 4" (Air Kotor)', unit: 'btg', price: 115000, qty: 0 },
+        { id: 's7', name: 'Floor Drain Stainless & Kran Air', unit: 'bh', price: 65000, qty: 0 }
+      ]
+    },
+    {
+      id: 'listrik',
+      name: '8. Instalasi Listrik',
+      items: [
+        { id: 'e1', name: 'Kabel NYM 2x1.5 / 3x2.5 mm (Roll 50m)', unit: 'roll', price: 465000, qty: 0 },
+        { id: 'e2', name: 'Lampu Downlight LED 9W - 12W', unit: 'bh', price: 45000, qty: 0 },
+        { id: 'e3', name: 'Saklar Tunggal / Ganda & Stop Kontak', unit: 'bh', price: 28000, qty: 0 },
+        { id: 'e4', name: 'Box MCB + MCB Schneider 6A/10A', unit: 'set', price: 185000, qty: 0 }
+      ]
+    },
+    {
+      id: 'hok',
+      name: '9. Tenaga Kerja (HOK) & Jasa',
+      items: [
+        { id: 'h1', name: 'Hari Kerja Tukang Batu / Kayu / Cat', unit: 'HOK', price: 0, isHokTukang: true, qty: 0 },
+        { id: 'h2', name: 'Hari Kerja Kenek / Laden Pembantu', unit: 'HOK', price: 0, isHokKenek: true, qty: 0 },
+        { id: 'h3', name: 'Langsir Material & Pembersihan Puing', unit: 'rit', price: 250000, qty: 0 },
+        { id: 'h4', name: 'Pekerjaan Bongkaran Dinding / Atap Lama', unit: 'm²', price: 45000, qty: 0 }
+      ]
+    }
+  ];
+
+  let activeCatIndex = 0;
+  let userSession = JSON.parse(localStorage.getItem('mandor_pro_session') || 'null');
+
+  function formatRp(num) {
+    return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+  }
+
+  function init() {
+    renderTabs();
+    renderItems();
+    renderRAB();
+    syncUserUI();
+    if (userSession) refreshCredits();
+  }
+
+  function renderTabs() {
+    const wrap = document.getElementById('category-tabs');
+    wrap.innerHTML = CATEGORIES.map((cat, idx) => {
+      const filledCount = cat.items.filter(it => it.qty > 0).length;
+      const badge = filledCount > 0 ? `<span class="tab-badge">${filledCount}</span>` : '';
+      return `
+        <button class="tab-btn ${idx === activeCatIndex ? 'active' : ''}" onclick="switchTab(${idx})">
+          <span>${cat.name}</span>
+          ${badge}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function switchTab(idx) {
+    activeCatIndex = idx;
+    renderTabs();
+    renderItems();
+  }
+
+  function renderItems() {
+    const cat = CATEGORIES[activeCatIndex];
+    document.getElementById('active-cat-title').textContent = cat.name;
+    const hokTukang = Number(document.getElementById('hok-tukang').value) || 0;
+    const hokKenek = Number(document.getElementById('hok-kenek').value) || 0;
+
+    const list = document.getElementById('items-list');
+    list.innerHTML = cat.items.map((item, i) => {
+      const effectivePrice = item.isHokTukang ? hokTukang : (item.isHokKenek ? hokKenek : item.price);
+      const readonlyAttr = (item.isHokTukang || item.isHokKenek) ? 'readonly style="background:#f1f5f9;"' : '';
+      return `
+        <div class="item-row">
+          <div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-sub">${item.isHokTukang || item.isHokKenek ? 'Mengikuti tarif HOK di atas' : 'Estimasi harga pasar'}</div>
+          </div>
+          <input type="number" min="0" step="0.5" value="${item.qty || ''}" placeholder="0"
+            oninput="updateQty(${activeCatIndex}, ${i}, this.value)" />
+          <input type="number" min="0" step="500" value="${effectivePrice}" ${readonlyAttr}
+            oninput="updatePrice(${activeCatIndex}, ${i}, this.value)" />
+          <span style="font-size:12px; color:var(--muted); min-width:34px;">${item.unit}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updateQty(catIdx, itemIdx, val) {
+    CATEGORIES[catIdx].items[itemIdx].qty = parseFloat(val) || 0;
+    renderRAB();
+  }
+
+  function updatePrice(catIdx, itemIdx, val) {
+    CATEGORIES[catIdx].items[itemIdx].price = parseFloat(val) || 0;
+    renderRAB();
+  }
+
+  function getCalculationSummary() {
+    const hokTukang = Number(document.getElementById('hok-tukang').value) || 0;
+    const hokKenek = Number(document.getElementById('hok-kenek').value) || 0;
+    const markupPct = Number(document.getElementById('markup-pct').value) || 0;
+
+    let rows = [];
+    let subMaterial = 0;
+    let subHok = 0;
+
+    CATEGORIES.forEach(cat => {
+      cat.items.forEach(item => {
+        if (item.qty > 0) {
+          const price = item.isHokTukang ? hokTukang : (item.isHokKenek ? hokKenek : item.price);
+          const total = item.qty * price;
+          if (item.isHokTukang || item.isHokKenek) subHok += total;
+          else subMaterial += total;
+          rows.push({ cat: cat.name, name: item.name, qty: item.qty, unit: item.unit, price, total });
+        }
+      });
+    });
+
+    const baseTotal = subMaterial + subHok;
+    const profit = baseTotal * (markupPct / 100);
+    const grandTotal = baseTotal + profit;
+
+    return { rows, subMaterial, subHok, markupPct, profit, grandTotal };
+  }
+
+  function renderRAB() {
+    renderTabs();
+    renderItems();
+    const { rows, subMaterial, subHok, markupPct, profit, grandTotal } = getCalculationSummary();
+    const projName = document.getElementById('proj-name').value || 'Proyek Konstruksi';
+    const clientName = document.getElementById('client-name').value || '-';
+    const projLoc = document.getElementById('proj-loc').value || '-';
+
+    document.getElementById('rab-header-print').innerHTML = `
+      <strong>Proyek:</strong> ${projName}  | 
+      <strong>Klien:</strong> ${clientName}  | 
+      <strong>Lokasi:</strong> ${projLoc}
+    `;
+
+    document.getElementById('item-counter').textContent = `${rows.length} item aktif`;
+    const tbody = document.getElementById('rab-tbody');
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:20px;">Belum ada volume yang diisi. Silakan masukkan volume pada tab kategori di samping.</td></tr>`;
+    } else {
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong><br><span style="font-size:11px; color:var(--muted);">${r.cat}</span></td>
+          <td class="text-right">${r.qty} ${r.unit}</td>
+          <td class="text-right">${formatRp(r.price)}</td>
+          <td class="text-right"><strong>${formatRp(r.total)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('sub-material').textContent = formatRp(subMaterial);
+    document.getElementById('sub-hok').textContent = formatRp(subHok);
+    document.getElementById('lbl-markup').textContent = markupPct;
+    document.getElementById('sub-profit').textContent = formatRp(profit);
+    document.getElementById('grand-total').textContent = formatRp(grandTotal);
+  }
+
+  function resetAll() {
+    if (!confirm('Reset semua volume hitungan menjadi 0?')) return;
+    CATEGORIES.forEach(cat => cat.items.forEach(item => item.qty = 0));
+    renderRAB();
+  }
+
+  // Auth & Kredit Backend Integration
+  function syncUserUI() {
+    const btnAuth = document.getElementById('btn-auth');
+    const btnTopup = document.getElementById('btn-topup');
+    const btnLogout = document.getElementById('btn-logout');
+    const creditCount = document.getElementById('credit-count');
+
+    if (userSession) {
+      creditCount.textContent = userSession.credits;
+      btnAuth.style.display = 'none';
+      btnTopup.style.display = 'inline-flex';
+      btnLogout.style.display = 'inline-flex';
+    } else {
+      creditCount.textContent = '0';
+      btnAuth.style.display = 'inline-flex';
+      btnTopup.style.display = 'none';
+      btnLogout.style.display = 'none';
+    }
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  async function submitAuth() {
+    const identifier = document.getElementById('auth-identifier').value.trim();
+    const pin = document.getElementById('auth-pin').value.trim();
+    if (!identifier || pin.length !== 4) {
+      alert('Masukkan No. WA/Email dan PIN 4-Digit angka.');
+      return;
+    }
+
+    const btn = document.getElementById('btn-submit-auth');
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+
+    try {
+      const res = await fetch(`${API_BASE}/verify-login.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier, pin })
+      });
+      const data = await res.json();
+      if (!data.success) {
+        alert(data.message || 'Gagal masuk.');
+      } else {
+        userSession = {
+          identifier: data.identifier,
+          session_token: data.session_token,
+          credits: data.credits
+        };
+        localStorage.setItem('mandor_pro_session', JSON.stringify(userSession));
+        syncUserUI();
+        closeModal('auth-modal');
+        if (data.isNew) {
+          alert('Selamat datang! Akun berhasil dibuat dengan bonus 5 Kredit Gratis.');
+        }
+      }
+    } catch (e) {
+      alert('Gagal terhubung ke server API. Periksa koneksi internet Anda.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lanjutkan';
+    }
+  }
+
+  async function refreshCredits() {
+    if (!userSession) return;
+    try {
+      const res = await fetch(`${API_BASE}/check-user.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: userSession.identifier,
+          session_token: userSession.session_token
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        userSession.credits = data.credits;
+        localStorage.setItem('mandor_pro_session', JSON.stringify(userSession));
+        syncUserUI();
+      } else if (data.code === 'INVALID_SESSION') {
+        logoutUser();
+      }
+    } catch (e) {}
+  }
+
+  function logoutUser() {
+    userSession = null;
+    localStorage.removeItem('mandor_pro_session');
+    syncUserUI();
+  }
+
+  // Export RAB (Potong 1 Kredit)
+  async function exportRAB(mode) {
+    const summary = getCalculationSummary();
+    if (summary.rows.length === 0) {
+      alert('Isi minimal 1 volume material/pekerjaan terlebih dahulu.');
+      return;
+    }
+
+    if (!userSession) {
+      alert('Silakan masuk atau daftar terlebih dahulu untuk mendapatkan 5 Kredit Gratis.');
+      openModal('auth-modal');
+      return;
+    }
+
+    if (userSession.credits < 1) {
+      alert('Kredit Anda habis. Silakan Top Up terlebih dahulu.');
+      openModal('topup-modal');
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_BASE}/potong-kredit.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: userSession.identifier,
+          session_token: userSession.session_token,
+          kategori: CATEGORIES[activeCatIndex].name
+        })
+      });
+      const data = await res.json();
+
+      if (!data.success) {
+        if (data.code === 'INSUFFICIENT_CREDITS') {
+          openModal('topup-modal');
+        } else {
+          alert(data.message || 'Gagal memproses kredit.');
+        }
+        return;
+      }
+
+      userSession.credits = data.sisaKredit;
+      localStorage.setItem('mandor_pro_session', JSON.stringify(userSession));
+      syncUserUI();
+
+      if (mode === 'print') {
+        window.print();
+      } else if (mode === 'wa') {
+        const projName = document.getElementById('proj-name').value || 'Proyek Konstruksi';
+        const clientName = document.getElementById('client-name').value || '-';
+        let text = `*ESTIMASI RAB PROYEK*\nProyek: ${projName}\nKlien: ${clientName}\n------------------\n`;
+        summary.rows.forEach((r, idx) => {
+          text += `${idx + 1}. ${r.name} (${r.qty} ${r.unit}) = ${formatRp(r.total)}\n`;
+        });
+        text += `------------------\nSubtotal Material: ${formatRp(summary.subMaterial)}\nTenaga Kerja (HOK): ${formatRp(summary.subHok)}\nFee Jasa (${summary.markupPct}%): ${formatRp(summary.profit)}\n*TOTAL ESTIMASI: ${formatRp(summary.grandTotal)}*`;
+        await navigator.clipboard.writeText(text);
+        alert('Teks RAB penawaran berhasil disalin! Silakan tempel (Paste) langsung ke WhatsApp klien Anda.');
+      }
+    } catch (e) {
+      alert('Terjadi gangguan koneksi saat memproses dokumen.');
+    }
+  }
+
+  // Midtrans Snap Top Up
+  async function buyCredits(amount, credits) {
+    if (!userSession) {
+      closeModal('topup-modal');
+      openModal('auth-modal');
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_BASE}/create-snap-token.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: userSession.identifier,
+          session_token: userSession.session_token,
+          amount,
+          credits
+        })
+      });
+      const data = await res.json();
+
+      if (!data.success || !data.token) {
+        alert('Gagal membuat transaksi Midtrans. Pastikan konfigurasi server sudah benar.');
+        return;
+      }
+
+      closeModal('topup-modal');
+      window.snap.pay(data.token, {
+        onSuccess: function() {
+          alert(`Pembayaran berhasil! ${credits} Kredit sedang ditambahkan ke akun Anda.`);
+          setTimeout(refreshCredits, 2000);
+        },
+        onPending: function() {
+          alert('Menunggu pembayaran Anda. Kredit akan otomatis bertambah setelah pembayaran selesai.');
+        },
+        onError: function() {
+          alert('Pembayaran gagal diproses.');
+        }
+      });
+    } catch (e) {
+      alert('Gagal menghubungi server pembayaran.');
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>
