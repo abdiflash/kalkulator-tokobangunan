@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KALKULATOR MANDOR — Hitung Material & RAB</title>
+  <!-- Midtrans Production Client Key -->
+  <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-MK-5yLAVCdP0Yd_o"></script>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #e6f4f1;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #15803d;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header Soft & Modern */
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      background: var(--accent);
+      color: #fff;
+      font-size: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 1px;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .credit-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #b45309; }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid #cbd5e1; }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+    .btn-block { width: 100%; padding: 13px 16px; font-size: 15px; }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .step-num {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Forms & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 720px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      background: #f8fafc;
+      color: var(--text);
+      transition: 0.15s;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    /* Toolbar Atas Rumus */
+    .formula-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .preset-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* Tabs 9 Rumus — Grid Rapi & Nyaman di HP */
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 900px) {
+      .tabs-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .tabs-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    }
+    .formula-tab {
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      transition: 0.15s;
+      line-height: 1.25;
+    }
+    .formula-tab .tab-ico { font-size: 19px; }
+    .formula-tab:hover { border-color: var(--primary); background: var(--primary-light); }
+    .formula-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.22);
+    }
+
+    /* Mode Switch & Option Boxes */
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .highlight-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .options-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .options-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .checks-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .checks-wrap { grid-template-columns: 1fr; }
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334155;
+    }
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Live Preview Hasil Rumus */
+    .calc-preview {
+      background: var(--primary-light);
+      border: 1.5px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .preview-list {
+      list-style: none;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .preview-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #99f6e4;
+    }
+    .preview-list li:last-child { border-bottom: none; }
+
+    /* Workspace 2 Kolom (Desktop) / 1 Kolom (HP) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    /* RAB Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .text-right { text-align: right; }
+    .price-edit {
+      width: 96px;
+      padding: 6px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .total-box {
+      background: var(--accent-soft);
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .grand-total {
+      font-size: 18px;
+      font-weight: 800;
+      color: #b45309;
+      border-top: 1.5px solid #f59e0b;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    /* Lock Card (Anti-Screenshot) */
+    .lock-card {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .lock-icon { font-size: 32px; margin-bottom: 6px; }
+    .lock-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .lock-desc { font-size: 13.5px; color: #64748b; margin-bottom: 16px; }
+    .unlocked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 6px; }
+    .modal p.desc { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .pkg-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .pkg-card:hover { border-color: var(--primary); background: var(--primary-light); }
+
+    /* Mobile Header Adjustment */
+    @media (max-width: 560px) {
+      header { padding: 12px 14px; }
+      .brand h1 { font-size: 16px; }
+      .user-bar { width: 100%; justify-content: space-between; }
+      .card { padding: 15px; }
+      .preset-label { margin-left: 0; width: 100%; }
+    }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      .workspace { grid-template-columns: 1fr; }
+      body { background: #fff; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .price-edit { border: none; padding: 0; width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">👷</div>
+      <div>
+        <h1>KALKULATOR MANDOR</h1>
+        <p>Hitung Material & RAB Proyek</p>
+      </div>
+    </div>
+    <div class="user-bar">
+      <div class="credit-pill">🪙 <span id="credit-count">0</span> Kredit</div>
+      <button class="btn btn-accent btn-sm" id="btn-auth" onclick="openModal('auth-modal')">Masuk / Daftar</button>
+      <button class="btn btn-success btn-sm" id="btn-topup" style="display:none;" onclick="openModal('topup-modal')">+ Top Up</button>
+      <button class="btn btn-outline btn-sm" id="btn-logout" style="display:none; background:#fff; color:#0f172a;" onclick="logoutUser()">Keluar</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- LANGKAH 1: Data Proyek -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-title"><span class="step-num">1</span> Data Proyek & Upah</div>
+      <button class="btn btn-danger btn-sm no-print" onclick="resetRAB()">Reset RAB</button>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label>Nama Proyek</label>
+        <input type="text" id="proj-name" value="Renovasi Rumah" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Nama Klien</label>
+        <input type="text" id="client-name" placeholder="Bapak Hendra" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Lokasi</label>
+        <input type="text" id="proj-loc" placeholder="Tangerang" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Upah Tukang / Hari</label>
+        <input type="number" id="hok-tukang" value="180000" step="5000" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Upah Kenek / Hari</label>
+        <input type="number" id="hok-kenek" value="130000" step="5000" oninput="renderRAB()" />
+      </div>
+      <div class="field">
+        <label>Fee Mandor (%)</label>
+        <input type="number" id="markup-pct" value="10" min="0" max="100" oninput="renderRAB()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSPACE UTAMA -->
+  <div class="workspace">
+    <!-- LANGKAH 2: 9 RUMUS -->
+    <div class="card no-print">
+      <div class="card-header">
+        <div class="step-title"><span class="step-num">2</span> Pilih Rumus Material</div>
+        <button class="btn btn-dark btn-sm" onclick="openModal('custom-modal')">+ Item Manual</button>
+      </div>
+
+      <div class="formula-tools">
+        <span class="preset-label" style="margin-left:0; width:auto;">⚡ Ukuran cepat:</span>
+        <button class="btn btn-outline btn-sm" onclick="applyPreset('3x3')">3×3 m</button>
+        <button class="btn btn-outline btn-sm" onclick="applyPreset('4x6')">4×6 m</button>
+      </div>
+
+      <div class="tabs-grid" id="formula-tabs"></div>
+
+      <div id="formula-body"></div>
+
+      <div class="calc-preview">
+        <div class="preview-head">
+          <strong style="font-size:14.5px; color:var(--primary-dark);">📊 Estimasi Material:</strong>
+        </div>
+        <ul class="preview-list" id="preview-list">
+          <li style="color:var(--muted);">Isi ukuran di atas untuk melihat hasil.</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="addFormulaToRAB()">+ Masukkan ke Rekap RAB</button>
+      </div>
+    </div>
+
+    <!-- LANGKAH 3: REKAP RAB -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step-title"><span class="step-num">3</span> Rekapitulasi RAB</div>
+        <span id="rab-count" style="font-size:13px; color:var(--muted); font-weight:700;">0 item</span>
+      </div>
+
+      <div id="rab-meta-summary" style="font-size:13px; color:#475569; padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid var(--border);"></div>
+
+      <div id="rab-unlocked-badge" class="unlocked-badge no-print" style="display:none;">
+        ✅ RAB Terbuka — Bebas Edit, PDF & WA
+      </div>
+
+      <div id="rab-lock-card" class="lock-card" style="display:none;">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title" id="lock-title-text">Rincian RAB Siap Dibuka</div>
+        <p class="lock-desc">
+          Buka dengan <strong>1 Kredit</strong> untuk melihat harga, edit satuan, cetak PDF, & salin ke WhatsApp.
+        </p>
+        <button class="btn btn-accent btn-block" id="btn-unlock-rab" onclick="unlockRAB()">
+          🔓 Buka RAB (1 Kredit)
+        </button>
+      </div>
+
+      <div id="rab-table-wrap" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="text-right">Vol</th>
+              <th class="text-right">Harga</th>
+              <th class="text-right">Total</th>
+              <th class="no-print"></th>
+            </tr>
+          </thead>
+          <tbody id="rab-tbody">
+            <tr><td colspan="5" style="text-align:center; color:var(--muted); padding:22px;">Belum ada item. Pilih rumus lalu klik <strong>+ Masukkan ke Rekap RAB</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="total-box" id="rab-total-box" style="display:none;">
+        <div class="total-row"><span>Material:</span><strong id="sub-mat">Rp 0</strong></div>
+        <div class="total-row"><span>Tenaga Kerja (HOK):</span><strong id="sub-hok">Rp 0</strong></div>
+        <div class="total-row"><span>Fee Mandor (<span id="lbl-pct">10</span>%):</span><strong id="sub-profit">Rp 0</strong></div>
+        <div class="total-row grand-total"><span>TOTAL RAB:</span><span id="grand-total">Rp 0</span></div>
+      </div>
+
+      <div class="no-print" id="rab-action-btns" style="display:none; gap:10px; margin-top:14px;">
+        <button class="btn btn-accent" style="flex:1;" onclick="exportRAB('print')">🖨️ Cetak / PDF</button>
+        <button class="btn btn-success" style="flex:1;" onclick="exportRAB('wa')">📲 Salin ke WA</button>
+      </div>
+      <p class="no-print" id="rab-note-text" style="display:none; font-size:12px; color:var(--muted); margin-top:8px; text-align:center;">
+        Bebas tambah item & edit harga tanpa potong kredit lagi.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah Item Manual / HOK -->
+<div class="modal-backdrop" id="custom-modal">
+  <div class="modal">
+    <h3>Tambah Item Manual</h3>
+    <p class="desc">Masukkan upah tukang (HOK) atau item tambahan.</p>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Jenis Item</label>
+      <select id="cust-type" onchange="toggleCustomType()">
+        <option value="material">Material / Borongan</option>
+        <option value="hok_tukang">HOK Tukang</option>
+        <option value="hok_kenek">HOK Kenek</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Nama Item</label>
+      <input type="text" id="cust-name" placeholder="Contoh: Pasang Kloset" />
+    </div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="field">
+        <label>Volume</label>
+        <input type="number" id="cust-qty" value="1" min="0.1" step="0.5" />
+      </div>
+      <div class="field" id="cust-unit-wrap">
+        <label>Satuan</label>
+        <input type="text" id="cust-unit" value="unit" />
+      </div>
+      <div class="field" id="cust-price-wrap" style="grid-column: 1 / -1;">
+        <label>Harga Satuan (Rp)</label>
+        <input type="number" id="cust-price" value="150000" step="1000" />
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('custom-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveCustomItem()">Tambahkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Login / Daftar -->
+<div class="modal-backdrop" id="auth-modal">
+  <div class="modal">
+    <h3>Masuk / Daftar</h3>
+    <p class="desc">Akun baru gratis <strong>5 Kredit</strong>.</p>
+    <div class="field" style="margin-bottom:12px;">
+      <label>No. WhatsApp atau Email</label>
+      <input type="text" id="auth-identifier" placeholder="08123456789" />
+    </div>
+    <div class="field" style="margin-bottom:16px;">
+      <label>PIN 4-Digit</label>
+      <input type="password" id="auth-pin" maxlength="4" inputmode="numeric" placeholder="****" />
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('auth-modal')">Batal</button>
+      <button class="btn btn-accent" id="btn-submit-auth" onclick="submitAuth()">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Top Up Kredit Midtrans -->
+<div class="modal-backdrop" id="topup-modal">
+  <div class="modal">
+    <h3>Top Up Kredit</h3>
+    <p class="desc">Pilih paket (QRIS, VA, e-Wallet via Midtrans).</p>
+    <div class="pkg-card" onclick="buyCredits(10000, 10)">
+      <div>
+        <strong>10 Kredit</strong>
+        <div style="font-size:12.5px; color:var(--muted);">Rp 1.000 / RAB</div>
+      </div>
+      <span class="btn btn-primary btn-sm">Rp 10.000</span>
+    </div>
+    <div class="pkg-card" onclick="buyCredits(25000, 30)">
+      <div>
+        <strong>30 Kredit</strong>
+        <div style="font-size:12.5px; color:var(--success);">Hemat 17%</div>
+      </div>
+      <span class="btn btn-primary btn-sm">Rp 25.000</span>
+    </div>
+    <div class="pkg-card" onclick="buyCredits(50000, 75)">
+      <div>
+        <strong>75 Kredit</strong>
+        <div style="font-size:12.5px; color:var(--success);">Hemat 33%</div>
+      </div>
+      <span class="btn btn-primary btn-sm">Rp 50.000</span>
+    </div>
+    <div style="text-align:right; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('topup-modal')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = 'https://edueasy.id/api-kalkulator';
+
+  const FORMULAS = [
+    { id: 'dinding', ico: '🧱', label: 'Dinding' },
+    { id: 'keramik', ico: '🔲', label: 'Keramik' },
+    { id: 'plafon', ico: '⬜', label: 'Plafon' },
+    { id: 'besi', ico: '📏', label: 'Besi Beton' },
+    { id: 'atap', ico: '🏠', label: 'Atap' },
+    { id: 'dak', ico: '🏗️', label: 'Cor Dak' },
+    { id: 'pondasi', ico: '⛰️', label: 'Pondasi' },
+    { id: 'paving', ico: '💠', label: 'Paving' },
+    { id: 'pasir', ico: '⏳', label: 'Pasir & Batu' }
+  ];
+
+  const F_STATE = {
+    dinding: { mode: 'ruangan', p: 0, l: 0, t: 3, bata: 'hebel75', pintu: 0, jendela: 0, jmlSegitiga: 0, tSegitiga: 0, perekat: true, plester: true, acian: true, cat: true },
+    keramik: { p: 0, l: 0, ukuran: '60x60', nat: true, mortar: true },
+    plafon: { p: 0, l: 0, jenis: 'gypsum', hollow: true, sekrup: true, compound: true },
+    besi: { p: 0, utama: '10', begel: '6', jarak: 15, bendrat: true },
+    atap: { p: 0, l: 0, overtek: 0.8, sudut: 30, genteng: 'keramik', nok: 0, bajaringan: true },
+    dak: { p: 0, l: 0, tebal: 12, wiremesh: true },
+    pondasi: { p: 0, a: 0.3, b: 0.6, h: 0.6, mortar: '1:4', aanstamping: true, pasirUrug: true },
+    paving: { p: 0, l: 0, model: 'bata', pasirAlas: true, kanstin: true },
+    pasir: { p: 0, l: 0, tebal: 0, jenis: 'pasir_urug' }
+  };
+
+  let activeFormula = 'dinding';
+  let currentPreviewItems = [];
+  let rabItems = [];
+  let isRabUnlocked = false;
+  let userSession = JSON.parse(localStorage.getItem('mandor_pro_session') || 'null');
+
+  function formatRp(num) {
+    return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+  }
+
+  function init() {
+    renderFormulaTabs();
+    renderFormulaForm();
+    renderRAB();
+    syncUserUI();
+    if (userSession) refreshCredits();
+  }
+
+  function renderFormulaTabs() {
+    document.getElementById('formula-tabs').innerHTML = FORMULAS.map(f => `
+      <button class="formula-tab ${f.id === activeFormula ? 'active' : ''}" onclick="selectFormula('${f.id}')">
+        <span class="tab-ico">${f.ico}</span>
+        <span>${f.label}</span>
+      </button>
+    `).join('');
+  }
+
+  function selectFormula(id) {
+    activeFormula = id;
+    renderFormulaTabs();
+    renderFormulaForm();
+  }
+
+  function applyPreset(size) {
+    const p = size === '3x3' ? 3 : 4;
+    const l = size === '3x3' ? 3 : 6;
+    if (activeFormula === 'dinding') { F_STATE.dinding.p = p; F_STATE.dinding.l = l; F_STATE.dinding.t = 3; F_STATE.dinding.pintu = 1; F_STATE.dinding.jendela = size === '3x3' ? 1 : 2; }
+    else if (activeFormula === 'keramik') { F_STATE.keramik.p = p; F_STATE.keramik.l = l; }
+    else if (activeFormula === 'plafon') { F_STATE.plafon.p = p; F_STATE.plafon.l = l; }
+    else if (activeFormula === 'besi') { F_STATE.besi.p = (p + l) * 2; }
+    else if (activeFormula === 'atap') { F_STATE.atap.p = p; F_STATE.atap.l = l; F_STATE.atap.nok = l; }
+    else if (activeFormula === 'dak') { F_STATE.dak.p = p; F_STATE.dak.l = l; }
+    else if (activeFormula === 'pondasi') { F_STATE.pondasi.p = (p + l) * 2; }
+    else if (activeFormula === 'paving') { F_STATE.paving.p = p; F_STATE.paving.l = l; }
+    else if (activeFormula === 'pasir') { F_STATE.pasir.p = p; F_STATE.pasir.l = l; F_STATE.pasir.tebal = 10; }
+    renderFormulaForm();
+  }
+
+  function renderFormulaForm() {
+    const container = document.getElementById('formula-body');
+    const s = F_STATE[activeFormula];
+
+    if (activeFormula === 'dinding') {
+      container.innerHTML = `
+        <div class="mode-bar">
+          <span style="font-size:13.5px; font-weight:700;">Mode:</span>
+          <div class="mode-switch">
+            <button class="mode-btn ${s.mode === 'ruangan' ? 'active' : ''}" onclick="F_STATE.dinding.mode='ruangan'; renderFormulaForm();">Ruangan</button>
+            <button class="mode-btn ${s.mode === 'lurus' ? 'active' : ''}" onclick="F_STATE.dinding.mode='lurus'; renderFormulaForm();">Tembok Lurus</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.dinding.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          ${s.mode === 'ruangan' ? `<div class="field"><label>Lebar (m)</label><input type="number" step="0.1" value="${s.l}" oninput="F_STATE.dinding.l=parseFloat(this.value)||0; calculateActiveFormula();"></div>` : ''}
+          <div class="field"><label>Tinggi (m)</label><input type="number" step="0.1" value="${s.t}" oninput="F_STATE.dinding.t=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field">
+            <label>Jenis Bata</label>
+            <select onchange="F_STATE.dinding.bata=this.value; calculateActiveFormula();">
+              <option value="hebel75" ${s.bata==='hebel75'?'selected':''}>Hebel 7.5 cm</option>
+              <option value="hebel10" ${s.bata==='hebel10'?'selected':''}>Hebel 10 cm</option>
+              <option value="merah" ${s.bata==='merah'?'selected':''}>Bata Merah</option>
+            </select>
+          </div>
+          <div class="field"><label>Jml Pintu</label><input type="number" step="1" value="${s.pintu}" oninput="F_STATE.dinding.pintu=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Jml Jendela</label><input type="number" step="1" value="${s.jendela}" oninput="F_STATE.dinding.jendela=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+        </div>
+        <div class="highlight-box grid-2">
+          <div class="field"><label>Jml Gunungan (Sopi-sopi)</label><input type="number" step="1" value="${s.jmlSegitiga}" oninput="F_STATE.dinding.jmlSegitiga=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Tinggi Gunungan (m)</label><input type="number" step="0.1" value="${s.tSegitiga}" oninput="F_STATE.dinding.tSegitiga=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+        </div>
+        <div class="options-box">
+          <div class="options-title">Paket Pekerjaan:</div>
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.perekat?'checked':''} onchange="F_STATE.dinding.perekat=this.checked; calculateActiveFormula();"> Perekat Bata</label>
+            <label class="check-item"><input type="checkbox" ${s.plester?'checked':''} onchange="F_STATE.dinding.plester=this.checked; calculateActiveFormula();"> Plester 2 Sisi</label>
+            <label class="check-item"><input type="checkbox" ${s.acian?'checked':''} onchange="F_STATE.dinding.acian=this.checked; calculateActiveFormula();"> Acian 2 Sisi</label>
+            <label class="check-item"><input type="checkbox" ${s.cat?'checked':''} onchange="F_STATE.dinding.cat=this.checked; calculateActiveFormula();"> Cat + Dasar</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'keramik') {
+      container.innerHTML = `
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.keramik.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar (m)</label><input type="number" step="0.1" value="${s.l}" oninput="F_STATE.keramik.l=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field">
+            <label>Ukuran</label>
+            <select onchange="F_STATE.keramik.ukuran=this.value; calculateActiveFormula();">
+              <option value="60x60" ${s.ukuran==='60x60'?'selected':''}>Granit 60×60 cm</option>
+              <option value="40x40" ${s.ukuran==='40x40'?'selected':''}>Keramik 40×40 cm</option>
+              <option value="25x25" ${s.ukuran==='25x25'?'selected':''}>Anti Slip 25×25 cm</option>
+            </select>
+          </div>
+        </div>
+        <div class="options-box">
+          <div class="options-title">Tambahan:</div>
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.nat?'checked':''} onchange="F_STATE.keramik.nat=this.checked; calculateActiveFormula();"> Semen Nat</label>
+            <label class="check-item"><input type="checkbox" ${s.mortar?'checked':''} onchange="F_STATE.keramik.mortar=this.checked; calculateActiveFormula();"> Mortar Perekat</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'plafon') {
+      container.innerHTML = `
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.plafon.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar (m)</label><input type="number" step="0.1" value="${s.l}" oninput="F_STATE.plafon.l=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field">
+            <label>Jenis Plafon</label>
+            <select onchange="F_STATE.plafon.jenis=this.value; calculateActiveFormula();">
+              <option value="gypsum" ${s.jenis==='gypsum'?'selected':''}>Gypsum 9mm</option>
+              <option value="pvc" ${s.jenis==='pvc'?'selected':''}>Plafon PVC</option>
+            </select>
+          </div>
+        </div>
+        <div class="options-box">
+          <div class="options-title">Rangka & Aksesori:</div>
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.hollow?'checked':''} onchange="F_STATE.plafon.hollow=this.checked; calculateActiveFormula();"> Hollow Galvanis</label>
+            <label class="check-item"><input type="checkbox" ${s.sekrup?'checked':''} onchange="F_STATE.plafon.sekrup=this.checked; calculateActiveFormula();"> Sekrup</label>
+            <label class="check-item"><input type="checkbox" ${s.compound?'checked':''} onchange="F_STATE.plafon.compound=this.checked; calculateActiveFormula();"> Compound</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'besi') {
+      container.innerHTML = `
+        <div class="grid-2">
+          <div class="field"><label>Panjang Struktur (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.besi.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Jarak Begel (cm)</label><input type="number" step="1" value="${s.jarak}" oninput="F_STATE.besi.jarak=parseFloat(this.value)||15; calculateActiveFormula();"></div>
+          <div class="field">
+            <label>Besi Utama (4 btg)</label>
+            <select onchange="F_STATE.besi.utama=this.value; calculateActiveFormula();">
+              <option value="10" ${s.utama==='10'?'selected':''}>Ø 10mm SNI</option>
+              <option value="12" ${s.utama==='12'?'selected':''}>Ø 12mm SNI</option>
+              <option value="8" ${s.utama==='8'?'selected':''}>Ø 8mm SNI</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Besi Begel</label>
+            <select onchange="F_STATE.besi.begel=this.value; calculateActiveFormula();">
+              <option value="6" ${s.begel==='6'?'selected':''}>Ø 6mm</option>
+              <option value="8" ${s.begel==='8'?'selected':''}>Ø 8mm</option>
+            </select>
+          </div>
+        </div>
+        <div class="options-box">
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.bendrat?'checked':''} onchange="F_STATE.besi.bendrat=this.checked; calculateActiveFormula();"> Kawat Bendrat</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'atap') {
+      container.innerHTML = `
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.atap.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar (m)</label><input type="number" step="0.1" value="${s.l}" oninput="F_STATE.atap.l=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Overtek (m)</label><input type="number" step="0.1" value="${s.overtek}" oninput="F_STATE.atap.overtek=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Sudut (°)</label><input type="number" step="1" value="${s.sudut}" oninput="F_STATE.atap.sudut=parseFloat(this.value)||30; calculateActiveFormula();"></div>
+          <div class="field">
+            <label>Penutup Atap</label>
+            <select onchange="F_STATE.atap.genteng=this.value; calculateActiveFormula();">
+              <option value="keramik" ${s.genteng==='keramik'?'selected':''}>Genteng Keramik</option>
+              <option value="metal" ${s.genteng==='metal'?'selected':''}>Metal Pasir</option>
+              <option value="spandek" ${s.genteng==='spandek'?'selected':''}>Spandek Pasir</option>
+            </select>
+          </div>
+          <div class="field"><label>Panjang Nok (m)</label><input type="number" step="0.1" value="${s.nok}" oninput="F_STATE.atap.nok=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+        </div>
+        <div class="options-box">
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.bajaringan?'checked':''} onchange="F_STATE.atap.bajaringan=this.checked; calculateActiveFormula();"> Rangka Baja Ringan</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'dak') {
+      container.innerHTML = `
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.dak.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar (m)</label><input type="number" step="0.1" value="${s.l}" oninput="F_STATE.dak.l=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Tebal (cm)</label><input type="number" step="1" value="${s.tebal}" oninput="F_STATE.dak.tebal=parseFloat(this.value)||12; calculateActiveFormula();"></div>
+        </div>
+        <div class="options-box">
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.wiremesh?'checked':''} onchange="F_STATE.dak.wiremesh=this.checked; calculateActiveFormula();"> Wiremesh M8</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'pondasi') {
+      container.innerHTML = `
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.pondasi.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar Atas (m)</label><input type="number" step="0.05" value="${s.a}" oninput="F_STATE.pondasi.a=parseFloat(this.value)||0.3; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar Bawah (m)</label><input type="number" step="0.05" value="${s.b}" oninput="F_STATE.pondasi.b=parseFloat(this.value)||0.6; calculateActiveFormula();"></div>
+          <div class="field"><label>Tinggi (m)</label><input type="number" step="0.05" value="${s.h}" oninput="F_STATE.pondasi.h=parseFloat(this.value)||0.6; calculateActiveFormula();"></div>
+          <div class="field">
+            <label>Adukan Mortar</label>
+            <select onchange="F_STATE.pondasi.mortar=this.value; calculateActiveFormula();">
+              <option value="1:4" ${s.mortar==='1:4'?'selected':''}>1 PC : 4 PP</option>
+              <option value="1:5" ${s.mortar==='1:5'?'selected':''}>1 PC : 5 PP</option>
+            </select>
+          </div>
+        </div>
+        <div class="options-box">
+          <div class="options-title">Lapisan Bawah:</div>
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.aanstamping?'checked':''} onchange="F_STATE.pondasi.aanstamping=this.checked; calculateActiveFormula();"> Aanstamping (15cm)</label>
+            <label class="check-item"><input type="checkbox" ${s.pasirUrug?'checked':''} onchange="F_STATE.pondasi.pasirUrug=this.checked; calculateActiveFormula();"> Pasir Urug (5cm)</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'paving') {
+      container.innerHTML = `
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.paving.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar (m)</label><input type="number" step="0.1" value="${s.l}" oninput="F_STATE.paving.l=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field">
+            <label>Model Paving</label>
+            <select onchange="F_STATE.paving.model=this.value; calculateActiveFormula();">
+              <option value="bata" ${s.model==='bata'?'selected':''}>Bata 10×20 cm</option>
+              <option value="hexagon" ${s.model==='hexagon'?'selected':''}>Hexagon</option>
+            </select>
+          </div>
+        </div>
+        <div class="options-box">
+          <div class="checks-wrap">
+            <label class="check-item"><input type="checkbox" ${s.pasirAlas?'checked':''} onchange="F_STATE.paving.pasirAlas=this.checked; calculateActiveFormula();"> Pasir Alas (5cm)</label>
+            <label class="check-item"><input type="checkbox" ${s.kanstin?'checked':''} onchange="F_STATE.paving.kanstin=this.checked; calculateActiveFormula();"> Kanstin Keliling</label>
+          </div>
+        </div>
+      `;
+    } else if (activeFormula === 'pasir') {
+      container.innerHTML = `
+        <div class="grid-3">
+          <div class="field"><label>Panjang (m)</label><input type="number" step="0.1" value="${s.p}" oninput="F_STATE.pasir.p=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Lebar (m)</label><input type="number" step="0.1" value="${s.l}" oninput="F_STATE.pasir.l=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field"><label>Tebal (cm)</label><input type="number" step="1" value="${s.tebal}" oninput="F_STATE.pasir.tebal=parseFloat(this.value)||0; calculateActiveFormula();"></div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Material</label>
+            <select onchange="F_STATE.pasir.jenis=this.value; calculateActiveFormula();">
+              <option value="pasir_urug" ${s.jenis==='pasir_urug'?'selected':''}>Pasir Urug</option>
+              <option value="pasir_pasang" ${s.jenis==='pasir_pasang'?'selected':''}>Pasir Pasang / Cor</option>
+              <option value="batu_split" ${s.jenis==='batu_split'?'selected':''}>Batu Split / Koral</option>
+              <option value="sirtu" ${s.jenis==='sirtu'?'selected':''}>Sirtu</option>
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    calculateActiveFormula();
+  }
+
+  function calculateActiveFormula() {
+    let items = [];
+    const s = F_STATE[activeFormula];
+
+    if (activeFormula === 'dinding') {
+      const keliling = s.mode === 'ruangan' ? 2 * (s.p + s.l) : s.p;
+      const luasUtama = keliling * s.t;
+      const luasGunungan = s.jmlSegitiga * 0.5 * (s.mode === 'ruangan' ? s.l : s.p) * s.tSegitiga;
+      const bukaan = (s.pintu * 1.8) + (s.jendela * 1.2);
+      const luasBersih = Math.max(0, luasUtama + luasGunungan - bukaan);
+
+      if (luasBersih > 0) {
+        if (s.bata === 'hebel75') {
+          items.push({ name: `Bata Ringan 7.5 cm (${luasBersih.toFixed(1)} m²)`, qty: +(luasBersih / 13.3).toFixed(2), unit: 'm³', price: 620000 });
+        } else if (s.bata === 'hebel10') {
+          items.push({ name: `Bata Ringan 10 cm (${luasBersih.toFixed(1)} m²)`, qty: +(luasBersih / 10).toFixed(2), unit: 'm³', price: 640000 });
+        } else {
+          items.push({ name: `Bata Merah Press (${luasBersih.toFixed(1)} m²)`, qty: Math.ceil(luasBersih * 70), unit: 'bh', price: 850 });
+        }
+        if (s.perekat) {
+          if (s.bata.startsWith('hebel')) {
+            items.push({ name: 'Mortar Perekat Hebel (40kg)', qty: Math.ceil(luasBersih / 10), unit: 'sak', price: 95000 });
+          } else {
+            items.push({ name: 'Semen PC Bata (50kg)', qty: Math.ceil(luasBersih * 0.22), unit: 'sak', price: 68000 });
+            items.push({ name: 'Pasir Pasang Bata', qty: +(luasBersih * 0.045).toFixed(2), unit: 'm³', price: 260000 });
+          }
+        }
+        if (s.plester) items.push({ name: 'Semen Plester 2 Sisi (40kg)', qty: Math.ceil((luasBersih * 2) / 2.2), unit: 'sak', price: 72000 });
+        if (s.acian) items.push({ name: 'Semen Acian 2 Sisi (40kg)', qty: Math.ceil((luasBersih * 2) / 10), unit: 'sak', price: 82000 });
+        if (s.cat) {
+          const galonCat = Math.ceil((luasBersih * 2) / 12);
+          items.push({ name: 'Cat Tembok (5kg)', qty: galonCat, unit: 'gln', price: 145000 });
+          items.push({ name: 'Cat Dasar / Sealer (5kg)', qty: Math.ceil(galonCat * 0.5), unit: 'gln', price: 135000 });
+        }
+      }
+    } else if (activeFormula === 'keramik') {
+      const luas = s.p * s.l;
+      if (luas > 0) {
+        const perDus = s.ukuran === '60x60' ? 1.44 : 1.0;
+        const dus = Math.ceil((luas * 1.05) / perDus);
+        const label = s.ukuran === '60x60' ? 'Granit 60×60 cm' : (s.ukuran === '40x40' ? 'Keramik 40×40 cm' : 'Anti Slip 25×25 cm');
+        items.push({ name: `${label} (${luas.toFixed(1)} m²)`, qty: dus, unit: 'dus', price: s.ukuran === '60x60' ? 165000 : 68000 });
+        if (s.nat) items.push({ name: 'Semen Nat (1kg)', qty: Math.ceil(luas / 6), unit: 'bks', price: 16000 });
+        if (s.mortar) items.push({ name: 'Mortar Keramik (40kg)', qty: Math.ceil(luas / 5), unit: 'sak', price: 88000 });
+      }
+    } else if (activeFormula === 'plafon') {
+      const luas = s.p * s.l;
+      if (luas > 0) {
+        if (s.jenis === 'gypsum') items.push({ name: `Gypsum 9mm (${luas.toFixed(1)} m²)`, qty: Math.ceil((luas * 1.05) / 2.88), unit: 'lbr', price: 74000 });
+        else items.push({ name: `Plafon PVC (${luas.toFixed(1)} m²)`, qty: Math.ceil((luas * 1.05) / 0.8), unit: 'lbr', price: 65000 });
+        if (s.hollow) items.push({ name: 'Hollow Galvanis (4m)', qty: Math.ceil(luas * 1.3), unit: 'btg', price: 28000 });
+        if (s.sekrup) items.push({ name: 'Sekrup Plafon', qty: Math.ceil(luas / 15), unit: 'dus', price: 35000 });
+        if (s.compound && s.jenis === 'gypsum') items.push({ name: 'Compound Gypsum (20kg)', qty: Math.ceil(luas / 20), unit: 'sak', price: 75000 });
+      }
+    } else if (activeFormula === 'besi') {
+      if (s.p > 0) {
+        const btgUtama = Math.ceil((s.p * 4 * 1.08) / 12);
+        const jmlBegel = Math.ceil((s.p * 100) / s.jarak) + 1;
+        const btgBegel = Math.ceil((jmlBegel * 0.75) / 12);
+        items.push({ name: `Besi Utama Ø${s.utama}mm (${s.p}m)`, qty: btgUtama, unit: 'btg', price: s.utama === '12' ? 118000 : (s.utama === '10' ? 88000 : 58000) });
+        items.push({ name: `Begel Ø${s.begel}mm (${jmlBegel} pcs)`, qty: btgBegel, unit: 'btg', price: s.begel === '8' ? 58000 : 38000 });
+        if (s.bendrat) items.push({ name: 'Kawat Bendrat', qty: Math.max(1, Math.ceil(s.p / 10)), unit: 'kg', price: 24000 });
+      }
+    } else if (activeFormula === 'atap') {
+      if (s.p > 0 && s.l > 0) {
+        const rad = (s.sudut * Math.PI) / 180;
+        const luasMiring = ((s.p + s.overtek * 2) * (s.l + s.overtek * 2)) / Math.cos(rad);
+        if (s.genteng === 'keramik') items.push({ name: `Genteng Keramik (${luasMiring.toFixed(1)} m²)`, qty: Math.ceil(luasMiring * 14), unit: 'bh', price: 11500 });
+        else if (s.genteng === 'metal') items.push({ name: `Genteng Metal (${luasMiring.toFixed(1)} m²)`, qty: Math.ceil(luasMiring * 1.3), unit: 'lbr', price: 48000 });
+        else items.push({ name: 'Atap Spandek Pasir', qty: Math.ceil(luasMiring), unit: 'm²', price: 85000 });
+        if (s.nok > 0) items.push({ name: 'Nok / Bubungan', qty: Math.ceil(s.nok * 3.5), unit: 'bh', price: 18000 });
+        if (s.bajaringan) {
+          items.push({ name: 'Kanal C75 Baja Ringan (6m)', qty: Math.ceil(luasMiring * 0.45), unit: 'btg', price: 92000 });
+          items.push({ name: 'Reng Baja Ringan + Baut', qty: Math.ceil(luasMiring * 0.55), unit: 'btg', price: 42000 });
+        }
+      }
+    } else if (activeFormula === 'dak') {
+      if (s.p > 0 && s.l > 0) {
+        const vol = s.p * s.l * (s.tebal / 100);
+        items.push({ name: `Semen Cor K-225 (${vol.toFixed(2)} m³)`, qty: Math.ceil(vol * 7.5), unit: 'sak', price: 68000 });
+        items.push({ name: 'Pasir Cor', qty: +(vol * 0.54).toFixed(2), unit: 'm³', price: 260000 });
+        items.push({ name: 'Batu Split / Koral', qty: +(vol * 0.82).toFixed(2), unit: 'm³', price: 290000 });
+        if (s.wiremesh) items.push({ name: 'Wiremesh M8 (2.1×5.4m)', qty: Math.ceil(((s.p * s.l) * 1.1) / 11.34), unit: 'lbr', price: 680000 });
+      }
+    } else if (activeFormula === 'pondasi') {
+      if (s.p > 0) {
+        const volBatuKali = (((s.a + s.b) / 2) * s.h) * s.p;
+        items.push({ name: `Batu Kali (${volBatuKali.toFixed(2)} m³)`, qty: +(volBatuKali * 1.2).toFixed(2), unit: 'm³', price: 320000 });
+        const faktorSemen = s.mortar === '1:4' ? 3.26 : 2.72;
+        items.push({ name: `Semen Mortar ${s.mortar}`, qty: Math.ceil(volBatuKali * faktorSemen), unit: 'sak', price: 68000 });
+        items.push({ name: 'Pasir Pasang Pondasi', qty: +(volBatuKali * 0.52).toFixed(2), unit: 'm³', price: 260000 });
+        if (s.aanstamping) items.push({ name: 'Aanstamping (15cm)', qty: +(s.p * s.b * 0.15 * 1.2).toFixed(2), unit: 'm³', price: 295000 });
+        if (s.pasirUrug) items.push({ name: 'Pasir Urug Pondasi (5cm)', qty: +(s.p * s.b * 0.05 * 1.2).toFixed(2), unit: 'm³', price: 220000 });
+      }
+    } else if (activeFormula === 'paving') {
+      const luas = s.p * s.l;
+      if (luas > 0) {
+        const perM2 = s.model === 'bata' ? 44 : 27;
+        items.push({ name: `Paving ${s.model === 'bata' ? 'Bata' : 'Hexagon'} (${luas.toFixed(1)} m²)`, qty: Math.ceil(luas * perM2 * 1.03), unit: 'pcs', price: s.model === 'bata' ? 2400 : 3800 });
+        if (s.pasirAlas) items.push({ name: 'Pasir Alas (5cm)', qty: +(luas * 0.06).toFixed(2), unit: 'm³', price: 220000 });
+        if (s.kanstin) items.push({ name: 'Kanstin Keliling', qty: Math.ceil(2 * (s.p + s.l)), unit: 'm¹', price: 45000 });
+      }
+    } else if (activeFormula === 'pasir') {
+      if (s.p > 0 && s.l > 0 && s.tebal > 0) {
+        const vol = +(s.p * s.l * (s.tebal / 100) * 1.15).toFixed(2);
+        const mapLabel = {
+          pasir_urug: ['Pasir Urug', 220000],
+          pasir_pasang: ['Pasir Pasang / Cor', 265000],
+          batu_split: ['Batu Split', 290000],
+          sirtu: ['Sirtu', 240000]
+        };
+        const [namaMat, hargaMat] = mapLabel[s.jenis];
+        items.push({ name: `${namaMat} (${s.p}×${s.l}m × ${s.tebal}cm)`, qty: vol, unit: 'm³', price: hargaMat });
+      }
+    }
+
+    currentPreviewItems = items;
+    const ul = document.getElementById('preview-list');
+    if (items.length === 0) {
+      ul.innerHTML = `<li style="color:var(--muted);">Isi ukuran di atas untuk melihat hasil.</li>`;
+    } else {
+      ul.innerHTML = items.map(it => `
+        <li>
+          <span>${it.name}</span>
+          <strong>${it.qty} ${it.unit}</strong>
+        </li>
+      `).join('');
+    }
+  }
+
+  function addFormulaToRAB() {
+    if (currentPreviewItems.length === 0) {
+      alert('Isi ukuran terlebih dahulu.');
+      return;
+    }
+    const f = FORMULAS.find(x => x.id === activeFormula);
+    const catLabel = `${f.ico} ${f.label}`;
+    currentPreviewItems.forEach(it => {
+      rabItems.push({
+        id: Date.now() + Math.random(),
+        cat: catLabel,
+        name: it.name,
+        qty: it.qty,
+        unit: it.unit,
+        price: it.price,
+        hokType: null
+      });
+    });
+    renderRAB();
+  }
+
+  function toggleCustomType() {
+    const type = document.getElementById('cust-type').value;
+    const isHok = type !== 'material';
+    document.getElementById('cust-price-wrap').style.display = isHok ? 'none' : 'block';
+    document.getElementById('cust-unit').value = isHok ? 'HOK' : 'unit';
+    if (type === 'hok_tukang') document.getElementById('cust-name').value = 'Upah Tukang';
+    else if (type === 'hok_kenek') document.getElementById('cust-name').value = 'Upah Kenek';
+  }
+
+  function saveCustomItem() {
+    const type = document.getElementById('cust-type').value;
+    const name = document.getElementById('cust-name').value.trim();
+    const qty = parseFloat(document.getElementById('cust-qty').value) || 0;
+    const unit = document.getElementById('cust-unit').value.trim() || 'unit';
+    const price = parseFloat(document.getElementById('cust-price').value) || 0;
+
+    if (!name || qty <= 0) {
+      alert('Isi nama item dan volume.');
+      return;
+    }
+
+    rabItems.push({
+      id: Date.now() + Math.random(),
+      cat: type === 'material' ? 'Manual' : 'HOK',
+      name,
+      qty,
+      unit,
+      price,
+      hokType: type === 'material' ? null : type
+    });
+
+    closeModal('custom-modal');
+    renderRAB();
+  }
+
+  function updateRabItemPrice(idx, val) {
+    rabItems[idx].price = parseFloat(val) || 0;
+    renderRAB();
+  }
+
+  function removeRabItem(idx) {
+    rabItems.splice(idx, 1);
+    renderRAB();
+  }
+
+  function resetRAB() {
+    if (!confirm('Hapus semua item RAB dan mulai proyek baru?')) return;
+    rabItems = [];
+    isRabUnlocked = false;
+    renderRAB();
+  }
+
+  function getRabSummary() {
+    const hokTukang = Number(document.getElementById('hok-tukang').value) || 0;
+    const hokKenek = Number(document.getElementById('hok-kenek').value) || 0;
+    const markupPct = Number(document.getElementById('markup-pct').value) || 0;
+
+    let subMat = 0;
+    let subHok = 0;
+
+    const computed = rabItems.map(it => {
+      const unitPrice = it.hokType === 'hok_tukang' ? hokTukang : (it.hokType === 'hok_kenek' ? hokKenek : it.price);
+      const total = it.qty * unitPrice;
+      if (it.hokType) subHok += total;
+      else subMat += total;
+      return { ...it, unitPrice, total };
+    });
+
+    const profit = (subMat + subHok) * (markupPct / 100);
+    const grandTotal = subMat + subHok + profit;
+    return { computed, subMat, subHok, markupPct, profit, grandTotal };
+  }
+
+  function renderRAB() {
+    const { computed, subMat, subHok, markupPct, profit, grandTotal } = getRabSummary();
+    const projName = document.getElementById('proj-name').value || 'Proyek';
+    const clientName = document.getElementById('client-name').value || '-';
+    const projLoc = document.getElementById('proj-loc').value || '-';
+
+    document.getElementById('rab-meta-summary').innerHTML = `
+      <strong>${projName}</strong> &nbsp;•&nbsp; ${clientName} &nbsp;•&nbsp; ${projLoc}
+    `;
+    document.getElementById('rab-count').textContent = `${computed.length} item`;
+
+    const lockCard = document.getElementById('rab-lock-card');
+    const unlockedBadge = document.getElementById('rab-unlocked-badge');
+    const tableWrap = document.getElementById('rab-table-wrap');
+    const totalBox = document.getElementById('rab-total-box');
+    const actionBtns = document.getElementById('rab-action-btns');
+    const noteText = document.getElementById('rab-note-text');
+    const tbody = document.getElementById('rab-tbody');
+
+    if (computed.length === 0) {
+      lockCard.style.display = 'none';
+      unlockedBadge.style.display = 'none';
+      tableWrap.style.display = 'block';
+      totalBox.style.display = 'none';
+      actionBtns.style.display = 'none';
+      noteText.style.display = 'none';
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:22px;">Belum ada item. Pilih rumus lalu klik <strong>+ Masukkan ke Rekap RAB</strong>.</td></tr>`;
+    } else if (!isRabUnlocked) {
+      lockCard.style.display = 'block';
+      unlockedBadge.style.display = 'none';
+      tableWrap.style.display = 'none';
+      totalBox.style.display = 'none';
+      actionBtns.style.display = 'none';
+      noteText.style.display = 'none';
+      document.getElementById('lock-title-text').textContent = `${computed.length} Item Siap Dibuka`;
+    } else {
+      lockCard.style.display = 'none';
+      unlockedBadge.style.display = 'inline-flex';
+      tableWrap.style.display = 'block';
+      totalBox.style.display = 'block';
+      actionBtns.style.display = 'flex';
+      noteText.style.display = 'block';
+
+      tbody.innerHTML = computed.map((r, idx) => `
+        <tr>
+          <td><strong>${r.name}</strong><br><span style="font-size:11.5px; color:var(--muted);">${r.cat}</span></td>
+          <td class="text-right" style="white-space:nowrap;">${r.qty} ${r.unit}</td>
+          <td class="text-right">
+            ${r.hokType
+              ? `<span>${formatRp(r.unitPrice)}</span>`
+              : `<input class="price-edit" type="number" step="500" value="${r.unitPrice}" onchange="updateRabItemPrice(${idx}, this.value)" />`
+            }
+          </td>
+          <td class="text-right" style="white-space:nowrap;"><strong>${formatRp(r.total)}</strong></td>
+          <td class="no-print text-right"><button class="btn btn-danger btn-sm" style="padding:4px 8px;" onclick="removeRabItem(${idx})">×</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('sub-mat').textContent = formatRp(subMat);
+      document.getElementById('sub-hok').textContent = formatRp(subHok);
+      document.getElementById('lbl-pct').textContent = markupPct;
+      document.getElementById('sub-profit').textContent = formatRp(profit);
+      document.getElementById('grand-total').textContent = formatRp(grandTotal);
+    }
+  }
+
+  async function unlockRAB() {
+    if (rabItems.length === 0) {
+      alert('Masukkan minimal 1 item.');
+      return;
+    }
+    if (!userSession) {
+      alert('Silakan masuk atau daftar dulu.');
+      openModal('auth-modal');
+      return;
+    }
+    if (userSession.credits < 1) {
+      alert('Kredit habis. Silakan Top Up.');
+      openModal('topup-modal');
+      return;
+    }
+
+    const btn = document.getElementById('btn-unlock-rab');
+    btn.disabled = true;
+    btn.textContent = 'Membuka...';
+
+    try {
+      const res = await fetch(`${API_BASE}/potong-kredit.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: userSession.identifier,
+          session_token: userSession.session_token,
+          kategori: `Buka RAB Mandor (${rabItems.length} item)`
+        })
+      });
+      const data = await res.json();
+      if (!data.success) {
+        if (data.code === 'INSUFFICIENT_CREDITS') openModal('topup-modal');
+        else alert(data.message || 'Gagal membuka RAB.');
+        return;
+      }
+      userSession.credits = data.sisaKredit;
+      localStorage.setItem('mandor_pro_session', JSON.stringify(userSession));
+      syncUserUI();
+      isRabUnlocked = true;
+      renderRAB();
+    } catch (e) {
+      alert('Gangguan koneksi.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🔓 Buka RAB (1 Kredit)';
+    }
+  }
+
+  async function exportRAB(mode) {
+    if (!isRabUnlocked) return;
+    const summary = getRabSummary();
+    if (summary.computed.length === 0) return;
+
+    if (mode === 'print') {
+      window.print();
+    } else if (mode === 'wa') {
+      const projName = document.getElementById('proj-name').value || 'Proyek';
+      const clientName = document.getElementById('client-name').value || '-';
+      const projLoc = document.getElementById('proj-loc').value || '-';
+      let text = `*ESTIMASI RAB (KALKULATOR MANDOR)*\nProyek: ${projName}\nKlien: ${clientName}\nLokasi: ${projLoc}\n------------------\n`;
+      summary.computed.forEach((r, idx) => {
+        text += `${idx + 1}. ${r.name} (${r.qty} ${r.unit}) = ${formatRp(r.total)}\n`;
+      });
+      text += `------------------\nMaterial: ${formatRp(summary.subMat)}\nHOK: ${formatRp(summary.subHok)}\nFee (${summary.markupPct}%): ${formatRp(summary.profit)}\n*TOTAL RAB: ${formatRp(summary.grandTotal)}*`;
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('RAB disalin! Tempel (Paste) di WhatsApp.');
+      } catch (e) {
+        prompt('Salin teks RAB:', text);
+      }
+    }
+  }
+
+  function syncUserUI() {
+    const btnAuth = document.getElementById('btn-auth');
+    const btnTopup = document.getElementById('btn-topup');
+    const btnLogout = document.getElementById('btn-logout');
+    const creditCount = document.getElementById('credit-count');
+
+    if (userSession) {
+      creditCount.textContent = userSession.credits;
+      btnAuth.style.display = 'none';
+      btnTopup.style.display = 'inline-flex';
+      btnLogout.style.display = 'inline-flex';
+    } else {
+      creditCount.textContent = '0';
+      btnAuth.style.display = 'inline-flex';
+      btnTopup.style.display = 'none';
+      btnLogout.style.display = 'none';
+    }
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  async function submitAuth() {
+    const identifier = document.getElementById('auth-identifier').value.trim();
+    const pin = document.getElementById('auth-pin').value.trim();
+    if (!identifier || pin.length !== 4) {
+      alert('Masukkan No. WA/Email dan PIN 4-Digit.');
+      return;
+    }
+
+    const btn = document.getElementById('btn-submit-auth');
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+
+    try {
+      const res = await fetch(`${API_BASE}/verify-login.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier, pin })
+      });
+      const data = await res.json();
+      if (!data.success) {
+        alert(data.message || 'Gagal masuk.');
+      } else {
+        userSession = {
+          identifier: data.identifier,
+          session_token: data.session_token,
+          credits: data.credits
+        };
+        localStorage.setItem('mandor_pro_session', JSON.stringify(userSession));
+        syncUserUI();
+        closeModal('auth-modal');
+        if (data.isNew) alert('Berhasil daftar! Bonus 5 Kredit Gratis.');
+      }
+    } catch (e) {
+      alert('Gagal terhubung ke server.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lanjutkan';
+    }
+  }
+
+  async function refreshCredits() {
+    if (!userSession) return;
+    try {
+      const res = await fetch(`${API_BASE}/check-user.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: userSession.identifier,
+          session_token: userSession.session_token
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        userSession.credits = data.credits;
+        localStorage.setItem('mandor_pro_session', JSON.stringify(userSession));
+        syncUserUI();
+      } else if (data.code === 'INVALID_SESSION') {
+        logoutUser();
+      }
+    } catch (e) {}
+  }
+
+  function logoutUser() {
+    userSession = null;
+    localStorage.removeItem('mandor_pro_session');
+    syncUserUI();
+  }
+
+  async function buyCredits(amount, credits) {
+    if (!userSession) {
+      closeModal('topup-modal');
+      openModal('auth-modal');
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_BASE}/create-snap-token.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: userSession.identifier,
+          session_token: userSession.session_token,
+          amount,
+          credits
+        })
+      });
+      const data = await res.json();
+
+      if (!data.success || !data.token) {
+        alert('Gagal membuat transaksi Midtrans.');
+        return;
+      }
+
+      closeModal('topup-modal');
+      window.snap.pay(data.token, {
+        onSuccess: function() {
+          alert(`Pembayaran berhasil! ${credits} Kredit ditambahkan.`);
+          setTimeout(refreshCredits, 2000);
+        },
+        onPending: function() {
+          alert('Menunggu pembayaran.');
+        },
+        onError: function() {
+          alert('Pembayaran gagal.');
+        }
+      });
+    } catch (e) {
+      alert('Gagal menghubungi server pembayaran.');
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>
